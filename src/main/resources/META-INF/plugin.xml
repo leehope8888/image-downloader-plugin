@@ -1,0 +1,32 @@
+<idea-plugin>
+    <id>net.so365.idp</id>
+    <name>Image Downloader</name>
+    <version>0.0.1</version>
+    <vendor>Lee Hope</vendor>
+
+    <description>plugin description full well be init by build.gradle.kts</description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="net.so365.idp.PluginSettings"/>
+        <applicationConfigurable
+                parentId="tools"
+                id="net.so365.idp.settings"
+                displayName="Image Downloader Settings"
+                instance="net.so365.idp.DownloaderSettingsConfigurable"/>
+    </extensions>
+
+    <actions>
+        <action id="ImageDownloader.DownloadImage"
+                class="net.so365.idp.DownloadImageAction"
+                text="Download"
+                description="Download from url">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <!-- 添加快捷键配置（新增部分） -->
+            <keyboard-shortcut first-keystroke="ctrl shift D" keymap="$default"/>
+            <!-- 您也可以为其他快捷键方案（如Mac）单独配置 -->
+            <keyboard-shortcut first-keystroke="meta shift D" keymap="Mac OS X"/>
+        </action>
+    </actions>
+</idea-plugin>
